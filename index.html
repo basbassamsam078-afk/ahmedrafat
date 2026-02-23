@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أحمد الأنقر - مصمم جرافيك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo', sans-serif; scroll-behavior:smooth;}
+    body { background:#111; color:#fff; overflow-x:hidden; }
+
+    /* خلفية ديناميكية متدرجة */
+    body::before {
+      content:"";
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: linear-gradient(-45deg, #ff6a00, #ee0979, #00f260, #0575e6);
+      background-size: 400% 400%;
+      animation: gradientBG 25s ease infinite;
+      z-index:-1;
+    }
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* رأس الموقع */
+    header {
+      text-align:center; padding:70px 20px; position:relative; overflow:hidden;
+    }
+    header img {
+      width:170px; height:170px; border-radius:50%; border:5px solid #fff;
+      object-fit:cover; margin-bottom:20px; transition: transform 0.6s, box-shadow 0.5s;
+    }
+    header img:hover { transform: scale(1.2) rotate(8deg); box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+    header h1, header p { opacity:0; transform: translateY(-30px); transition: all 1s ease; }
+    header h1 { font-size:3.2em; margin-bottom:15px; text-shadow:0 0 15px rgba(0,0,0,0.4);}
+    header p { font-size:1.4em; text-shadow:0 0 10px rgba(0,0,0,0.3); }
+
+    /* قسم معرض الأعمال */
+    .portfolio {
+      padding:80px 20px;
+      max-width:1200px;
+      margin:auto;
+      position:relative;
+    }
+    .portfolio h2 { text-align:center; font-size:2.8em; margin-bottom:60px; opacity:0; transform: translateY(30px); transition: all 1s ease;}
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+
+    .grid a { display:block; perspective:1000px; }
+    .grid img {
+      width:100%; border-radius:20px;
+      transition: transform 0.6s, box-shadow 0.5s, filter 0.5s;
+      opacity:0; transform: translateY(40px) rotateY(10deg);
+    }
+    .grid img:hover { transform: scale(1.07) rotateY(0deg); box-shadow:0 25px 50px rgba(0,0,0,0.6); filter: brightness(1.2); }
+
+    /* Lightbox */
+    .lightbox {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.95); display:none; justify-content:center; align-items:center;
+      z-index:1000;
+    }
+    .lightbox img { max-width:90%; max-height:85%; border-radius:15px; }
+    .lightbox:target { display:flex; }
+
+    /* Parallax effect for sections */
+    section { perspective:800px; }
+    .parallax { transform: translateZ(-20px) scale(1.1); transition: transform 0.5s ease; }
+
+    /* قسم التواصل */
+    .contact {
+      padding:80px 20px; text-align:center;
+      background: linear-gradient(135deg,#0575e6,#00f260,#ff6a00);
+      background-size:400% 400%; animation: gradientBG 30s ease infinite;
+      position:relative;
+    }
+    .contact h2 { font-size:2.8em; margin-bottom:35px; opacity:0; transform: translateY(30px); transition: all 1s ease;}
+    .contact p { font-size:1.3em; margin-bottom:30px; opacity:0; transform: translateY(20px); transition: all 1s ease 0.2s; }
+    .social-icons a {
+      color:#fff; font-size:2.2em; margin:0 18px; transition: transform 0.4s, color 0.4s;
+    }
+    .social-icons a:hover { transform: scale(1.4) rotate(-10deg); color:#ffd700; }
+
+    /* Footer */
+    footer { text-align:center; padding:20px; color:#fff; background: rgba(0,0,0,0.6); }
+
+    /* Scroll Animations */
+    .show { opacity:1 !important; transform: translateY(0) !important; }
+
+    @media(max-width:600px){
+      header h1{font-size:2.2em;}
+      header p{font-size:1em;}
+      .portfolio h2,.contact h2{font-size:2em;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الموقع -->
+  <header>
+    <img
+
+    src="61f37ed3-7576-4c30-a8f5-7ec18fa8c724.jpg" alt="أحمد الأنقر">
+    <h1 class="animate">أحمد الأنقر</h1>
+    <p class="animate">مصمم جرافيك  
+
+       أنا أحمد الأنقر، مصمم جرافيك أؤمن بأن التصميم لغة قوية قادرة على صناعة الفرق وبناء الانطباع الأول الذي لا يُنسى. أمتلك شغفًا حقيقيًا بتحويل الأفكار إلى هويات بصرية متكاملة تنبض بالإبداع وتعكس جوهر العلامات التجارية باحترافية عالية.
+بصفتي مؤسس ومدير Simpa Design، أعمل على تقديم حلول تصميمية استراتيجية تجمع بين الجمال والدقة والوظيفة، حيث لا أكتفي بإنتاج تصاميم جذابة بصريًا، بل أحرص على أن تكون مؤثرة، مدروسة، وقادرة على تعزيز حضور العلامة التجارية في السوق.
+
+"بين شغف الفن ودقة التنفيذ، أسعى دائماً لتحويل الأفكار المجردة إلى واقع مرئي مذهل. أنا أحمد الانقر، المصمم خلف Simpa Design. شغفي يكمن في التفاصيل، وهدفي هو رفع معايير الجودة البصرية لمشاريع عملائي لتكون دائماً في الصدارة."
+اكتب لي ماذا تريد وأحصل على الابداع البصري ...
+
+    </p>
+  </header>
+
+  <!-- معرض الأعمال -->
+  <section class="portfolio">
+    <h2 class="animate">أعمالي</h2>
+    <div class="grid">
+      <a href="#img1"><img src="4655b621-da24-4225-b285-1bd84756be50.jpg" alt="عمل 1" class="animate parallax"></a>
+      <a href="#img2"><img src="5986e9b1-0b59-4af0-a0e7-f1ca1a4005fe.jpg" alt="عمل 2" class="animate parallax"></a>
+      <a href="#img3"><img src="ab296737-f75c-4f4b-86a4-d815e29adb8e.jpg" alt="عمل 3" class="animate parallax"></a>
+      <a href="#img4"><img src="db717690-40d1-4b26-95b9-fadeed0019fa.jpg" alt="عمل 4" class="animate parallax"></a>
+      
+
+    <!-- Lightbox -->
+    <div id="img1" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 1"></a></div>
+    <div id="img2" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 2"></a></div>
+    <div id="img3" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 3"></a></div>
+    <div id="img4" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 4"></a></div>
+    <div id="img5" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 5"></a></div>
+    <div id="img6" class="lightbox"><a href="#"><img src="https://via.placeholder.com/900x700" alt="عمل 6"></a></div>
+  </section>
+
+  <!-- التواصل -->
+  <section class="contact">
+    <h2 class="animate">تواصل معي</h2>
+    <p class="animate">يمكنك التواصل معي عبر أي من هذه المنصات:</p>
+    <div class="social-icons">
+      <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.behance.net/" target="_blank"><i class="fab fa-behance"></i></a>
+      <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026 أحمد الأنقر
+  </footer>
+
+  <!-- JS لتحريك العناصر عند التمرير + Parallax -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+    // Parallax effect عند التمرير
+    window.addEventListener('scroll',()=>{
+      document.querySelectorAll('.parallax').forEach(img=>{
+        let speed = img.getAttribute('data-speed') || 0.3;
+        img.style.transform = 'translateY(${window .scrollY*speed}px)';
+      });
+    });
+  </script>
+
+</body>
+</html>
